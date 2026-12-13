@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="市場情緒">
+<meta name="theme-color" content="#0f1218">
+<title>市場情緒儀表板</title>
+<link rel="stylesheet" href="style.css">
+<script src="mode.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>市場情緒儀表板</h1>
+  <div class="tabs" id="tabs">
+    <button data-m="us" class="active">美股 S&amp;P 500</button>
+    <button data-m="tw">台股 加權指數</button>
+  </div>
+  <div class="status">
+    <span id="lastUpdate">載入中…</span>
+    <button id="btnUpdate" title="立即抓取最新資料">立即更新</button>
+  </div>
+</header>
+
+<main>
+  <section class="row">
+    <div class="card gauge-card">
+      <h2>綜合情緒分數 <small id="scoreDate"></small></h2>
+      <canvas id="gauge" width="320" height="190"></canvas>
+      <div class="score-big"><span id="scoreVal">–</span><span id="scoreLabel"></span></div>
+      <table class="prev" id="prevTable"></table>
+    </div>
+    <div class="card">
+      <h2>組成指標 <small>0 = 恐懼，100 = 貪婪</small></h2>
+      <div id="components"></div>
+      <div class="facts" id="facts"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>情緒分數 vs 指數</h2>
+      <div class="range" id="range">
+        <button data-y="1">1年</button><button data-y="3" class="active">3年</button>
+        <button data-y="5">5年</button><button data-y="10">10年</button><button data-y="0">全部</button>
+      </div>
+    </div>
+    <div class="chart-wrap"><canvas id="history"></canvas></div>
+    <label class="toggle"><input type="checkbox" id="showComps"> 顯示各組成指標</label>
+  </section>
+
+  <section class="row">
+    <div class="card">
+      <h2>情緒分組後的未來報酬 <small id="statsNote"></small></h2>
+      <div class="table-wrap"><table class="stats" id="stats"></table></div>
+      <p class="note">每格：平均報酬（上漲機率）。歷史統計，不代表未來表現。</p>
+    </div>
+    <div class="card">
+      <h2>每日新聞標題情緒</h2>
+      <div class="chart-wrap small"><canvas id="newsDaily"></canvas></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>最新新聞標題</h2>
+      <div class="range" id="hfilter">
+        <button data-f="all" class="active">全部</button><button data-f="pos">樂觀</button><button data-f="neg">悲觀</button>
+      </div>
+    </div>
+    <ul class="headlines" id="headlines"></ul>
+  </section>
+
+  <footer>
+    資料來源：Yahoo Finance（S&amp;P 500、台股加權、VIX）、舊金山聯準銀行 Daily News Sentiment Index、Google 新聞 RSS。
+    新聞標題情緒以財經詞典評分，僅供研究參考，不構成投資建議。
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
